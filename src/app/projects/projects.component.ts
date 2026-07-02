@@ -54,6 +54,16 @@ export class ProjectsComponent {
       ]
     },
     {
+      id: 'digital-tech-garden',
+      name: 'digital-tech-garden',
+      description: 'A comprehensive reference hub covering AI, JVM, Backend, Frontend, Infrastructure, and Architecture topics. Organizes curated resources into browsable, filterable categories — from models and frameworks to microservices, DDD, and cloud platforms.',
+      technologies: ['Angular', 'TypeScript', 'FlexSearch', 'SSR', 'GitHub Pages'],
+      links: [
+        { label: 'GitHub', url: 'https://github.com/orczykowski/digital-tech-garden' },
+        { label: 'website', url: 'https://orczykowski.github.io/digital-tech-garden/' }
+      ]
+    },
+    {
       id: 'multi-stats',
       name: 'multi-project-contribution-stats-calculator',
       description: 'A command-line tool that calculates contribution statistics across multiple Git repositories using JGit and generates comprehensive reports. Includes per-contributor breakdowns of commits, lines added/removed, files changed, production vs. test code, and project distribution. Supported formats: HTML, CSV, PDF.',
