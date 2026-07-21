@@ -59,8 +59,7 @@ export class ProjectsComponent {
       description: 'A comprehensive reference hub covering AI, JVM, Backend, Frontend, Infrastructure, and Architecture topics. Organizes curated resources into browsable, filterable categories — from models and frameworks to microservices, DDD, and cloud platforms.',
       technologies: ['Angular', 'TypeScript', 'FlexSearch', 'SSR', 'GitHub Pages'],
       links: [
-        { label: 'GitHub', url: 'https://github.com/orczykowski/digital-tech-garden' },
-        { label: 'website', url: 'https://orczykowski.github.io/digital-tech-garden/' }
+        { label: 'website', url: 'https://digital-tech-garden.pages.dev/' }
       ]
     },
     {
