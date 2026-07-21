@@ -64,13 +64,6 @@ export class ProjectsComponent {
       ]
     },
     {
-      id: 'polityczny-pamietnik',
-      name: 'polityczny-pamietnik',
-      description: 'An independent Polish politics review site covering 25 years of governance — who ruled, what they promised, and what they did with public money. Features sections on political scandals, election promises, public finances, taxes, purchasing power, public debt, and an interactive quiz game ("Aferzysta z Wiejskiej"). Data sourced from official records, no party affiliations.',
-      technologies: ['Angular 22', 'TypeScript', 'ECharts', 'Three.js', 'Fuse.js', 'SCSS', 'Cloudflare'],
-      links: [{ label: 'website', url: 'https://polityczny-pamietnik.pl/' }]
-    },
-    {
       id: 'multi-stats',
       name: 'multi-project-contribution-stats-calculator',
       description: 'A command-line tool that calculates contribution statistics across multiple Git repositories using JGit and generates comprehensive reports. Includes per-contributor breakdowns of commits, lines added/removed, files changed, production vs. test code, and project distribution. Supported formats: HTML, CSV, PDF.',
