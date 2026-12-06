@@ -2,6 +2,7 @@ import {Component, ElementRef, inject, viewChild} from '@angular/core';
 import {RouterOutlet} from '@angular/router';
 import {MenuComponent} from './utils/menu/menu.component';
 import {SeoService} from './utils/seo/seo.service';
+import {LanguageService} from './utils/i18n/language.service';
 
 @Component({
   selector: 'app-root',
@@ -12,6 +13,7 @@ import {SeoService} from './utils/seo/seo.service';
 })
 export class AppComponent {
   isMenuVisible = viewChild<ElementRef>('menuVisibilityCheckbox');
+  t = inject(LanguageService).t;
 
   constructor() {
     inject(SeoService).init();

@@ -1,14 +1,16 @@
 import {Injectable} from '@angular/core';
 import {JobInfo} from './job.model';
 import {ApplicationArchitecture, Methodology, SystemArchitecture, Technology} from '../../utils/technologies/definition.model';
+import {Language} from '../../utils/i18n/translations';
+import {JOB_TRANSLATIONS_PL} from './job-translations.pl';
 
 @Injectable({
   providedIn: 'root'
 })
 export class JobRepository {
 
-  findAll(): JobInfo[] {
-    return [
+  findAll(lang: Language = 'en'): JobInfo[] {
+    const jobs: JobInfo[] = [
       {
         companyName: 'Smartfrigo',
         position: 'Developer',
@@ -317,7 +319,10 @@ export class JobRepository {
         description:
           'Development of systems supporting creators and e-commerce functionalities within the Fourthwall platform. Contributing to scalable services, developer experience, platform performance and AI-driven engineering initiatives.',
       },
-    ].sort((a, b) => this.compare(a, b));
+    ];
+    return jobs
+      .map(job => lang === 'pl' ? {...job, ...JOB_TRANSLATIONS_PL[job.companyName]} : job)
+      .sort((a, b) => this.compare(a, b));
   }
 
   private compare(a: JobInfo, b: JobInfo): number {

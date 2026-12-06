@@ -1,50 +1,50 @@
-<h2>Education</h2>
+<h2>{{ t().education.title }}</h2>
 
 <section class="university-section">
-  <h3 class="section-header">University Education</h3>
+  <h3 class="section-header">{{ t().education.university }}</h3>
   <div class="uni-card">
     <div class="uni-meta">
       <span class="uni-years">2007 – 2010</span>
-      <span class="uni-degree">Bachelor's Degree</span>
+      <span class="uni-degree">{{ t().education.bachelor }}</span>
     </div>
-    <a class="uni-name" href="https://wmi.amu.edu.pl">University of Adam Mickiewicz in Poznań</a>
-    <span class="uni-field">Computer Science</span>
+    <a class="uni-name" href="https://wmi.amu.edu.pl">{{ t().education.universityName }}</a>
+    <span class="uni-field">{{ t().education.field }}</span>
   </div>
   <div class="uni-card">
     <div class="uni-meta">
       <span class="uni-years">2010 – 2012</span>
-      <span class="uni-degree">Master's Degree</span>
+      <span class="uni-degree">{{ t().education.master }}</span>
     </div>
-    <a class="uni-name" href="https://wmi.amu.edu.pl">University of Adam Mickiewicz in Poznań</a>
-    <span class="uni-field">Computer Science</span>
-    <p class="uni-thesis">"Extending the SQL language with imprecise queries and implementation of the work topic for MSSQL using T-SQL"</p>
+    <a class="uni-name" href="https://wmi.amu.edu.pl">{{ t().education.universityName }}</a>
+    <span class="uni-field">{{ t().education.field }}</span>
+    <p class="uni-thesis">{{ t().education.thesis }}</p>
   </div>
 </section>
 
 <div class="sections-row">
   <section class="edu-section">
-    <h3 class="section-header">Courses &amp; Trainings</h3>
+    <h3 class="section-header">{{ t().education.courses }}</h3>
     <ul class="training-list">
       <li><span class="training-name">Google AI Essentials – Coursera</span><span class="item-year">[2026]</span></li>
       <li><span class="training-name">AI Devs</span><span class="item-year">[2026]</span></li>
       <li><span class="training-name">MongoDb Java developer path</span><span class="item-year">[2023]</span></li>
       <li><span class="training-name">MongoDb basics</span><span class="item-year">[2023]</span></li>
       <li><span class="training-name">Advanced DDD – Botega</span><span class="item-year">[2022]</span></li>
-      <li><span class="training-name">DNA – way of modern architect</span><span class="item-year">[2020]</span></li>
+      <li><span class="training-name">{{ t().education.trainings.dna }}</span><span class="item-year">[2020]</span></li>
       <li><span class="training-name">MongoDB for Java Developers</span><span class="item-year">[2014]</span></li>
       <li><span class="training-name">Professional Scrum Master</span><span class="item-year">[2013]</span></li>
-      <li><span class="training-name">Java Performance Tuning – Kirk Pepperdine</span></li>
+      <li><span class="training-name">{{ t().education.trainings.performance }}</span></li>
       <li><span class="training-name">Java Spring</span></li>
-      <li><span class="training-name">Java Spring advance</span></li>
+      <li><span class="training-name">{{ t().education.trainings.springAdvanced }}</span></li>
       <li><span class="training-name">Angular 2</span></li>
       <li><span class="training-name">Modern JS</span></li>
-      <li><span class="training-name">IT department. Project and IT process management</span></li>
-      <li><span class="training-name">Self-presentation</span></li>
+      <li><span class="training-name">{{ t().education.trainings.itDepartment }}</span></li>
+      <li><span class="training-name">{{ t().education.trainings.selfPresentation }}</span></li>
     </ul>
   </section>
 
   <section class="edu-section">
-    <h3 class="section-header">Certificates</h3>
+    <h3 class="section-header">{{ t().education.certificates }}</h3>
     <ul class="cert-list">
       <li>
         <a class="cert-link" href="assets/certs/Coursera 6T39YQ62M2TV.pdf" target="_blank">
@@ -62,6 +62,15 @@
         <a class="cert-link" href="assets/certs/basics_mongodb.pdf" target="_blank">
           <span class="cert-name">MongoDB Basics</span>
           <span class="cert-year">[2023]</span>
+        </a>
+      </li>
+      <li>
+        <a class="cert-link" href="assets/certs/DNA-GrzegorzOrczykowski.pdf" target="_blank">
+          <span class="cert-name">
+            DNA – Droga Nowoczesnego Architekta
+            <span class="cert-note">* {{ t().education.dnaNote }}</span>
+          </span>
+          <span class="cert-year">[2020]</span>
         </a>
       </li>
       <li>

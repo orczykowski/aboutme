@@ -1,4 +1,5 @@
-import {Component} from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {LanguageService} from '../utils/i18n/language.service';
 
 @Component({
   selector: 'app-not-found',
@@ -8,4 +9,5 @@ import {Component} from '@angular/core';
   imports: []
 })
 export class NotFoundComponent {
+  t = inject(LanguageService).t;
 }

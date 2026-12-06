@@ -1,6 +1,7 @@
 import {Component, computed, inject, signal} from '@angular/core';
 import {MenuService} from '../utils/menu/menu.service';
 import {JobRepository} from '../experience/job/job-repository.service';
+import {LanguageService} from '../utils/i18n/language.service';
 
 @Component({
   selector: 'app-welcome',
@@ -12,6 +13,7 @@ import {JobRepository} from '../experience/job/job-repository.service';
 export class WelcomeComponent {
   private menuService = inject(MenuService);
   private jobRepository = inject(JobRepository);
+  t = inject(LanguageService).t;
 
   private readonly msInYear = 1000 * 60 * 60 * 24 * 365.25;
   private jobs = signal(this.jobRepository.findAll());

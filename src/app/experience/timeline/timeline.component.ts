@@ -1,5 +1,6 @@
-import {Component, computed, input, output} from '@angular/core';
+import {Component, computed, inject, input, output} from '@angular/core';
 import {JobInfo} from '../job/job.model';
+import {LanguageService} from '../../utils/i18n/language.service';
 
 const BAR_COLORS = ['color-green', 'color-blue', 'color-orange', 'color-teal', 'color-purple'];
 
@@ -28,6 +29,7 @@ export class TimelineComponent {
   jobClicked = output<JobInfo>();
 
   private readonly today = new Date();
+  private readonly t = inject(LanguageService).t;
 
   private timelineRange = computed(() => {
     const jobs = this.jobs();
@@ -100,7 +102,7 @@ export class TimelineComponent {
   }
 
   nodeTitle(entry: TimelineEntry): string {
-    const end = entry.job.end ? entry.job.end.getFullYear().toString() : 'present';
+    const end = entry.job.end ? entry.job.end.getFullYear().toString() : this.t().experience.present;
     return `${entry.job.companyName} (${entry.job.begin.getFullYear()} – ${end})`;
   }
 

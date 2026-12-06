@@ -1,8 +1,8 @@
-<h2>Tools</h2>
+<h2>{{ t().tools.title }}</h2>
 <div class="search-bar">
   <input type="text"
-         aria-label="Search tools and technologies"
-         placeholder="Search tools..."
+         [attr.aria-label]="t().tools.searchLabel"
+         [placeholder]="t().tools.searchPlaceholder"
          [ngModel]="searchQuery()"
          (ngModelChange)="onSearch($event)"/>
 </div>
@@ -11,7 +11,7 @@
     <app-grouped-tools [title]="toolsSet.title" [tools]="toolsSet.tools"></app-grouped-tools>
   } @empty {
     <div class="no-results">
-      <p>No matching tools found.</p>
+      <p>{{ t().tools.noResults }}</p>
     </div>
   }
 </div>

@@ -1,10 +1,11 @@
-import {Component, computed, inject, linkedSignal, signal, PLATFORM_ID} from '@angular/core';
+import {Component, computed, inject, signal, PLATFORM_ID} from '@angular/core';
 import {isPlatformBrowser} from '@angular/common';
 import {JobInfo} from './job/job.model';
 import {JobRepository} from './job/job-repository.service';
 import {JobComponent} from './job/job.component';
 import {FormsModule} from '@angular/forms';
 import {TimelineComponent} from './timeline/timeline.component';
+import {LanguageService} from '../utils/i18n/language.service';
 
 @Component({
   selector: 'app-experience',
@@ -16,19 +17,19 @@ import {TimelineComponent} from './timeline/timeline.component';
 export class ExperienceComponent {
   private platformId = inject(PLATFORM_ID);
   private jobRepository = inject(JobRepository);
-  allJobs = signal<JobInfo[]>(this.jobRepository.findAll());
+  private languageService = inject(LanguageService);
+  t = this.languageService.t;
+  allJobs = computed(() => this.jobRepository.findAll(this.languageService.lang()));
 
   searchQuery = signal('');
 
-  jobs = linkedSignal<string, JobInfo[]>({
-    source: this.searchQuery,
-    computation: (query) => {
-      if (!query.trim()) {
-        return this.allJobs();
-      }
-      const lowerQuery = query.toLowerCase().trim();
-      return this.allJobs().filter(job => this.matchesJob(job, lowerQuery));
+  jobs = computed(() => {
+    const query = this.searchQuery();
+    if (!query.trim()) {
+      return this.allJobs();
     }
+    const lowerQuery = query.toLowerCase().trim();
+    return this.allJobs().filter(job => this.matchesJob(job, lowerQuery));
   });
 
   totalJobs = computed(() => this.jobs().length);

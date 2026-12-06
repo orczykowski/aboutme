@@ -1,18 +1,19 @@
 <!-- Desktop top navigation -->
 <nav class="top-nav">
   <ul>
-    <li><a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">home</a></li>
-    <li><a routerLink="experience" routerLinkActive="active">experience</a></li>
-    <li><a routerLink="tools" routerLinkActive="active">tools</a></li>
-    <li><a routerLink="education" routerLinkActive="active">education</a></li>
-    <li><a routerLink="projects" routerLinkActive="active">projects</a></li>
-    <li><a class="download-cv" [href]="googleDocsCvLink" target="_blank" rel="noopener noreferrer">download cv</a></li>
+    <li><a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">{{ t().menu.home }}</a></li>
+    <li><a routerLink="experience" routerLinkActive="active">{{ t().menu.experience }}</a></li>
+    <li><a routerLink="tools" routerLinkActive="active">{{ t().menu.tools }}</a></li>
+    <li><a routerLink="education" routerLinkActive="active">{{ t().menu.education }}</a></li>
+    <li><a routerLink="projects" routerLinkActive="active">{{ t().menu.projects }}</a></li>
+    <li><a class="download-cv" [href]="googleDocsCvLink" target="_blank" rel="noopener noreferrer">{{ t().menu.downloadCv }}</a></li>
+    <li><app-language-switch></app-language-switch></li>
   </ul>
 </nav>
 
 <!-- Mobile hamburger menu -->
 <div class="outer-menu">
-  <input class="checkbox-toggle" type="checkbox" aria-label="Toggle navigation menu" #menuVisibilityCheckbox/>
+  <input class="checkbox-toggle" type="checkbox" [attr.aria-label]="t().menu.toggleMenu" #menuVisibilityCheckbox/>
   <div class="hamburger">
     <div></div>
   </div>
@@ -21,17 +22,19 @@
     <div>
       <div>
         <ul>
-          <li><a routerLink="" (click)="hideMenu()">home</a></li>
-          <li><a routerLink="experience" (click)="hideMenu()">experience</a></li>
-          <li><a routerLink="tools" (click)="hideMenu()">tools</a></li>
-          <li><a routerLink="education" (click)="hideMenu()">education</a></li>
-          <li><a routerLink="projects" (click)="hideMenu()">projects</a></li>
+          <li><a routerLink="" (click)="hideMenu()">{{ t().menu.home }}</a></li>
+          <li><a routerLink="experience" (click)="hideMenu()">{{ t().menu.experience }}</a></li>
+          <li><a routerLink="tools" (click)="hideMenu()">{{ t().menu.tools }}</a></li>
+          <li><a routerLink="education" (click)="hideMenu()">{{ t().menu.education }}</a></li>
+          <li><a routerLink="projects" (click)="hideMenu()">{{ t().menu.projects }}</a></li>
           <li><a class="download-cv"
                  [href]="googleDocsCvLink"
-                 target="_blank" rel="noopener noreferrer">Download CV from google docs</a>
+                 target="_blank" rel="noopener noreferrer">{{ t().menu.downloadCvMobile }}</a>
           </li>
+          <li><app-language-switch></app-language-switch></li>
         </ul>
       </div>
     </div>
   </div>
 </div>
+

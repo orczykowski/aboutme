@@ -1,5 +1,5 @@
-<h2>Projects</h2>
-<p class="projects-subtitle">A collection of open-source projects demonstrating my coding style, architectural decisions, and engineering practices.</p>
+<h2>{{ t().projects.title }}</h2>
+<p class="projects-subtitle">{{ t().projects.subtitle }}</p>
 <div class="projects-table">
   @for (project of projects; track project.id) {
     <article class="project-row">
@@ -12,7 +12,7 @@
                [href]="link.url"
                target="_blank"
                rel="noopener noreferrer"
-               [aria-label]="link.label === 'GitHub' ? 'View source on GitHub: ' + project.name : 'Open project: ' + project.name"
+               [aria-label]="(link.label === 'GitHub' ? t().projects.viewSource : t().projects.openProject) + ': ' + project.name"
                [title]="link.label">
               @if (link.label === 'GitHub') {
                 &lt;/&gt;
@@ -25,7 +25,7 @@
       </div>
 
       <div class="project-body">
-        <p class="description">/* {{ project.description }} */</p>
+        <p class="description">/* {{ t().projects.descriptions[project.id] ?? project.description }} */</p>
         <div class="tech-list">
           @for (tech of project.technologies; track tech) {
             <span class="badge">{{ tech }}</span>
@@ -36,9 +36,9 @@
             <a [class]="link.label === 'GitHub' ? 'project-link project-link--github' : 'project-link project-link--demo'"
                [href]="link.url" target="_blank" rel="noopener noreferrer">
               @if (link.label === 'GitHub') {
-                <span class="link-icon">&lt;/&gt;</span> View source on GitHub
+                <span class="link-icon">&lt;/&gt;</span> {{ t().projects.viewSource }}
               } @else {
-                <span class="link-icon">↗</span> Open project
+                <span class="link-icon">↗</span> {{ t().projects.openProject }}
               }
             </a>
           }

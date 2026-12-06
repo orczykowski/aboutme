@@ -1,8 +1,9 @@
-import {Component, linkedSignal, signal} from '@angular/core';
+import {Component, computed, inject, signal} from '@angular/core';
 import {ApplicationArchitecture, Methodology, SystemArchitecture, Technology} from '../utils/technologies/definition.model';
 import {ToolsSetDefinition} from './tool-model';
 import {GroupedToolsComponent} from './grouped-tools/grouped-tools.component';
 import {FormsModule} from '@angular/forms';
+import {LanguageService} from '../utils/i18n/language.service';
 
 @Component({
   selector: 'app-tools',
@@ -13,6 +14,7 @@ import {FormsModule} from '@angular/forms';
 })
 export class ToolsComponent {
 
+  t = inject(LanguageService).t;
   searchQuery = signal('');
 
   private allToolsSets: ToolsSetDefinition[] = [
@@ -208,22 +210,26 @@ export class ToolsComponent {
     },
   ];
 
-  filteredToolsSets = linkedSignal<string, ToolsSetDefinition[]>({
-    source: this.searchQuery,
-    computation: (query) => {
-      if (!query.trim()) {
-        return this.allToolsSets;
-      }
-      const lowerQuery = query.toLowerCase().trim();
-      return this.allToolsSets
-        .map(set => ({
-          title: set.title,
-          tools: set.title.toLowerCase().includes(lowerQuery)
-            ? set.tools
-            : set.tools.filter(tool => tool.name.toLowerCase().includes(lowerQuery)),
-        }))
-        .filter(set => set.tools.length > 0);
+  private localizedToolsSets = computed(() => {
+    const groups = this.t().tools.groups;
+    return this.allToolsSets.map(set => ({...set, title: groups[set.title] ?? set.title}));
+  });
+
+  filteredToolsSets = computed(() => {
+    const query = this.searchQuery();
+    const toolsSets = this.localizedToolsSets();
+    if (!query.trim()) {
+      return toolsSets;
     }
+    const lowerQuery = query.toLowerCase().trim();
+    return toolsSets
+      .map(set => ({
+        title: set.title,
+        tools: set.title.toLowerCase().includes(lowerQuery)
+          ? set.tools
+          : set.tools.filter(tool => tool.name.toLowerCase().includes(lowerQuery)),
+      }))
+      .filter(set => set.tools.length > 0);
   });
 
   onSearch(query: string): void {

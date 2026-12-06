@@ -1,12 +1,12 @@
-<h2>Experience</h2>
+<h2>{{ t().experience.title }}</h2>
 <div class="search-bar">
   <input type="text"
-         aria-label="Search experience by company, position, technology or responsibility"
-         placeholder="Search by company, position, technology, responsibility..."
+         [attr.aria-label]="t().experience.searchLabel"
+         [placeholder]="t().experience.searchPlaceholder"
          [ngModel]="searchQuery()"
          (ngModelChange)="onSearch($event)"/>
   @if (searchQuery().trim()) {
-    <span class="result-count">{{ totalJobs() }} found</span>
+    <span class="result-count">{{ totalJobs() }} {{ t().experience.found }}</span>
   }
 </div>
 <app-timeline
@@ -21,6 +21,6 @@
   </div>
 } @empty {
   <div class="no-results">
-    <p>No matching experience found.</p>
+    <p>{{ t().experience.noResults }}</p>
   </div>
 }

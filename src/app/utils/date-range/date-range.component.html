@@ -4,7 +4,7 @@
   @if (dateTo()) {
     <span>{{ dateTo() | date: 'dd-MM-yyyy' }}</span>
   } @else {
-    <span class="current">current</span>
+    <span class="current">{{ t().job.current }}</span>
   }
   )
 </div>

@@ -1,5 +1,6 @@
-import {Component, input} from '@angular/core';
+import {Component, inject, input} from '@angular/core';
 import {DatePipe} from '@angular/common';
+import {LanguageService} from '../i18n/language.service';
 
 @Component({
   selector: 'date-range',
@@ -11,4 +12,5 @@ import {DatePipe} from '@angular/common';
 export class DateRangeComponent {
   dateFrom = input<Date>();
   dateTo = input<Date>();
+  t = inject(LanguageService).t;
 }

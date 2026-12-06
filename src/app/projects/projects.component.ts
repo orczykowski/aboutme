@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { LanguageService } from '../utils/i18n/language.service';
 
 interface ProjectLink {
   label: string;
@@ -21,6 +22,8 @@ interface Project {
   imports: []
 })
 export class ProjectsComponent {
+  readonly t = inject(LanguageService).t;
+
   readonly projects: Project[] = [
     {
       id: 'sbff',
