@@ -71,6 +71,13 @@ export class ProjectsComponent {
       description: 'A command-line tool that calculates contribution statistics across multiple Git repositories using JGit and generates comprehensive reports. Includes per-contributor breakdowns of commits, lines added/removed, files changed, production vs. test code, and project distribution. Supported formats: HTML, CSV, PDF.',
       technologies: ['Java 25', 'Gradle', 'Spring Boot 4', 'Groovy', 'Spock', 'JGit', 'FreeMarker', 'iTextPDF'],
       links: [{ label: 'GitHub', url: 'https://github.com/orczykowski/multi-project-contribution-stats-calculator' }]
+    },
+    {
+      id: 'swe-biz',
+      name: 'swe.biz.pl',
+      description: 'My software consulting website. Presents services in custom software development, system architecture, legacy code audits and modernization, and AI adoption in development teams, along with a portfolio of commercial projects.',
+      technologies: [],
+      links: [{ label: 'website', url: 'https://swe.biz.pl/pl' }]
     }
   ];
 }

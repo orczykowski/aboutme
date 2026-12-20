@@ -81,6 +81,7 @@ const en = {
       'gustaw': 'A website about cats. Contains a food requirement calculator, articles in Polish, and information about charity organizations.',
       'digital-tech-garden': 'A comprehensive reference hub covering AI, JVM, Backend, Frontend, Infrastructure, and Architecture topics. Organizes curated resources into browsable, filterable categories — from models and frameworks to microservices, DDD, and cloud platforms.',
       'multi-stats': 'A command-line tool that calculates contribution statistics across multiple Git repositories using JGit and generates comprehensive reports. Includes per-contributor breakdowns of commits, lines added/removed, files changed, production vs. test code, and project distribution. Supported formats: HTML, CSV, PDF.',
+      'swe-biz': 'My software consulting website. Presents services in custom software development, system architecture, legacy code audits and modernization, and AI adoption in development teams, along with a portfolio of commercial projects.',
     } as Partial<Record<string, string>>,
   },
   tools: {
@@ -196,6 +197,7 @@ const pl: Translation = {
       'gustaw': 'Strona o kotach. Zawiera kalkulator zapotrzebowania na karmę, artykuły po polsku oraz informacje o organizacjach charytatywnych.',
       'digital-tech-garden': 'Kompleksowe centrum wiedzy obejmujące tematy AI, JVM, backendu, frontendu, infrastruktury i architektury. Porządkuje wyselekcjonowane materiały w przeglądalne, filtrowalne kategorie — od modeli i frameworków po mikroserwisy, DDD i platformy chmurowe.',
       'multi-stats': 'Narzędzie wiersza poleceń, które oblicza statystyki kontrybucji w wielu repozytoriach Git przy użyciu JGit i generuje rozbudowane raporty. Zawiera zestawienia per autor: commity, dodane/usunięte linie, zmienione pliki, kod produkcyjny vs. testowy oraz rozkład pracy między projektami. Obsługiwane formaty: HTML, CSV, PDF.',
+      'swe-biz': 'Moja strona z usługami programistycznymi. Prezentuje ofertę w zakresie tworzenia oprogramowania na zamówienie, architektury systemów, audytów i modernizacji kodu legacy oraz wdrażania AI w zespołach, a także portfolio projektów komercyjnych.',
     },
   },
   tools: {
